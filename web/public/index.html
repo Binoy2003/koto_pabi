@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Same Sheet</title>
+<meta name="description" content="ট্যুরের খরচ সবার মধ্যে সমান ভাগ করুন, কে কত পাবে আর কে কত দেবে এক চাপে দেখুন।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffc62e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <i class="sun"></i>
+  <svg class="cloud c1" viewBox="0 0 160 60"><path d="M20 54a18 18 0 0 1 4-35 30 30 0 0 1 56-6 22 22 0 0 1 36 10 16 16 0 0 1 22 31z"/></svg>
+  <svg class="cloud c2" viewBox="0 0 160 60"><path d="M20 54a18 18 0 0 1 4-35 30 30 0 0 1 56-6 22 22 0 0 1 36 10 16 16 0 0 1 22 31z"/></svg>
+  <svg class="hill h1" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0 190C140 60 290 50 450 150S760 20 940 70s270 130 500-20v250H0z"/></svg>
+  <svg class="hill h2" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0 130C220 10 400 170 650 150S1090 20 1440 150v150H0z"/></svg>
+  <svg class="hill h3" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0 170C260 60 480 190 800 130s460-50 640 30v140H0z"/></svg>
+  <div class="road"></div>
+  <svg class="bus" viewBox="0 0 132 66">
+    <path d="M10 8h92c11 0 18 10 20 24l3 14v10H6V12a4 4 0 0 1 4-4z" fill="#d6134f"/>
+    <path d="M6 40h118l1 6v10H6z" fill="#a50c3b"/>
+    <path d="M14 15h20v17H14zM39 15h20v17H39zM64 15h20v17H64zM89 15h12c7 0 11 7 13 17H89z" fill="#ffeeb5"/>
+    <path d="M18 3h28v5H18zM52 1h22v7H52z" fill="#1c1917"/>
+    <g class="wheel"><circle cx="32" cy="55" r="10" fill="#1c1917"/><path d="M32 49v12M26 55h12" stroke="#fff" stroke-width="2.5"/></g>
+    <g class="wheel"><circle cx="100" cy="55" r="10" fill="#1c1917"/><path d="M100 49v12M94 55h12" stroke="#fff" stroke-width="2.5"/></g>
+  </svg>
+</div>
+<header>
+  <span class="brand"><img src="icon.svg" alt="" width="36" height="36">Same Sheet</span>
+  <button id="new-trip" class="quiet" type="button">নতুন ট্যুর</button>
+</header>
+
+<section class="hero" aria-label="এক নজরে">
+  <h1><span>ট্যুর</span> <span>শেষে</span> <span>হিসাব</span> <span>নিয়ে</span> <span>আর</span> <span>ঝামেলা</span> <span>নয়</span></h1>
+  <div class="stats">
+    <p class="box tilt">মোট খরচ<strong id="s-total"></strong></p>
+    <p class="box tilt">প্রত্যেকের ভাগে<strong id="s-avg"></strong></p>
+    <p class="box tilt">সবচেয়ে বেশি দিয়েছে<strong id="s-top"></strong></p>
+  </div>
+</section>
+
+<main>
+  <section class="desk" aria-label="হিসাব লিখুন">
+    <div class="group box">
+      <h2>কারা যাচ্ছে</h2>
+      <ul id="members" class="chips"></ul>
+      <form id="member-form" class="inline" autocomplete="off">
+        <label class="sr" for="member-name">বন্ধুর নাম</label>
+        <input id="member-name" maxlength="24" placeholder="বন্ধুর নাম" enterkeyhint="done">
+        <button class="dark" type="submit">যোগ করুন</button>
+      </form>
+    </div>
+
+    <form id="expense-form" class="group box" autocomplete="off" novalidate>
+      <h2 id="expense-title">কে কত খরচ করল</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="payer">কে দিয়েছে</label>
+          <select id="payer"></select>
+        </div>
+        <div class="field">
+          <label for="amount">কত টাকা</label>
+          <input id="amount" inputmode="decimal" placeholder="৳ ০" enterkeyhint="next">
+        </div>
+        <div class="field wide">
+          <label for="note">কিসের জন্য</label>
+          <input id="note" maxlength="40" placeholder="যেমন: নাস্তা" enterkeyhint="done">
+        </div>
+      </div>
+      <div class="actions">
+        <button id="expense-submit" class="dark" type="submit">খরচ যোগ করুন</button>
+        <button id="expense-cancel" class="quiet" type="button" hidden>বাতিল</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="sheet-col" id="sheet-col" aria-label="হিসাবের শিট">
+    <article class="sheet" id="sheet">
+      <label class="sr" for="trip">ট্যুরের নাম</label>
+      <input id="trip" maxlength="40" placeholder="ট্যুরের নাম দিন">
+      <p id="meta"></p>
+      <div id="content" tabindex="-1"></div>
+    </article>
+    <div class="bar">
+      <p>মোট খরচ<strong id="total"></strong></p>
+      <button id="calculate" class="hot" type="button">হিসাব করুন</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"><span></span><button type="button" hidden>ফিরিয়ে আনুন</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
