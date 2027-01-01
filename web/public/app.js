@@ -266,7 +266,7 @@ $('calculate').addEventListener('click', () => {
   sheet.classList.add('reprint');
   if (view === 'result') confetti();
   $('content').focus({ preventScroll: true });
-  if (sheet.getBoundingClientRect().top < 0 || matchMedia('(max-width: 820px)').matches) {
+  if (sheet.getBoundingClientRect().top < 0 || matchMedia('(max-width: 720px)').matches) {
     $('sheet-col').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
   }
 });
